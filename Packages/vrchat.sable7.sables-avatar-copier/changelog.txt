@@ -1,4 +1,7 @@
 Changelog:
+0.1.10
+	- Added very cheap bandaid fix for copying generic components on root avatar (will need a refactor of component tracking/and registered references to do this properly)
+
 0.1.9
 	- Woops, actually provided a hopefully final fix to the VRC Constraints and their source copying issues
 

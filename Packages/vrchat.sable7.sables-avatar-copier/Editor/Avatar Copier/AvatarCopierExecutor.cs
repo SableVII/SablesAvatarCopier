@@ -120,6 +120,46 @@ namespace SablesTools.AvatarCopier
             ApplyScaleOperations();
 
             VerySpecificPostCompOperations();
+
+
+
+
+
+            // Very lazy way to add the optimizer script (before re-write to allow for generic scripts)
+            Component[] comps = CopierSettingsHandler.GetInstance().Source.GetComponents<Component>();
+            Component[] destComps = CopierSettingsHandler.GetInstance().Destination.GetComponents<Component>();
+            for (int i = 0; i < comps.Length; i++)
+            {
+                Component comp = comps[i];
+                if (AvatarCopierUtils.AllowedCopyTypes.Contains(comp.GetType()))
+                {
+                    continue;
+                }
+
+                if (comp.GetType() == typeof(Transform))
+                {
+                    continue;
+                }
+
+                bool foundCopy = false;
+                for (int j = 0; j < destComps.Length; j++)
+                {
+                    if (comp.GetType() == destComps[j].GetType())
+                    {
+                        foundCopy = true;
+                        break;
+                    }
+                }
+
+                if (!foundCopy)
+                {
+                    UnityEditorInternal.ComponentUtility.CopyComponent(comp);
+
+                    Component newComp = CopierSettingsHandler.GetInstance().Destination.AddComponent(comp.GetType()) as Component;
+
+                    UnityEditorInternal.ComponentUtility.PasteComponentValues(newComp);
+                }
+            }
         }
 
         protected void MakeVirtualTreeReal()

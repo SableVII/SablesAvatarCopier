@@ -553,7 +553,7 @@ namespace SablesTools.AvatarCopier.EditorUI
                 GUILayout.Space(10);
 
 
-                // Nenu Tabs
+                // Menu Tabs
                 int prevSelectedTabIndex = CopierSettingsHandler.GetInstance().SelectedTabIndex;
                 EditorGUILayout.BeginHorizontal();
                 if (GUILayout.Button("Merge Details", EditorStyles.miniButton))
