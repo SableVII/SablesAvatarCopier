@@ -32,6 +32,7 @@ If you add a Cookie Game Object with a Mesh and hierarchy to the right hand of t
 However, if you added the Cookie to the hierarchy inside of Blender and imported the .fbx into Unity with those changes, the cookie will not be considered as an attachable. The Ccokie in that case, would already exist as part of the avatar's imported skeletal hierarchy and therefore cannot be considered an Attachable. 
 
 ## Known Issues
+- Refactor needed to support any kind of component in a generic fashion
 - Various minor UX and UI Issues.
 - Need support for VRC_SpacialAudioEditor and VRCPlayerStationEditor components
 - A host of testing still required to squash very specific issues.
@@ -39,7 +40,7 @@ However, if you added the Cookie to the hierarchy inside of Blender and imported
 - Lack of any information in the 'Help' tab category.
 - Warning Symbols on each Warning in the 'Warning' tab category.
 - Probally lots of speling mistakes.
-- Better output message once avatar is successfully copied/merged.
+- Better output message/panel once avatar is successfully copied/merged.
 - Bug that makes you unable use the rename-shortcut/function on any Game Object in the scene's hierarchy.
 - A more concrete method of determining 'Attachables' that cannot, in extreme-edge cases, be potentially broken.
 
