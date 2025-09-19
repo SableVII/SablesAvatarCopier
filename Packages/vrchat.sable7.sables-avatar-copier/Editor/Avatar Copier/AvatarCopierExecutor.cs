@@ -123,7 +123,8 @@ namespace SablesTools.AvatarCopier
 
 
 
-
+            // Force the Collisions foldout on the VRC Descriptor to be open (for Optimzation Script to see it... idk its weird)
+            EditorPrefs.SetBool("VRCSDK3_AvatarDescriptorEditor3_CollidersFoldout", true);
 
             // Very lazy way to add the optimizer script (before re-write to allow for generic scripts)
             Component[] comps = CopierSettingsHandler.GetInstance().Source.GetComponents<Component>();

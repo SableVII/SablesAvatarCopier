@@ -1,4 +1,6 @@
 Changelog:
+0.1.11
+	- Added extremely cheap way to ensure Optimizer script ensures the Colliders foldout is open before copying
 0.1.10
 	- Added very cheap bandaid fix for copying generic components on root avatar (will need a refactor of component tracking/and registered references to do this properly)
 
