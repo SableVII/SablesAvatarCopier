@@ -1,4 +1,7 @@
 Changelog:
+0.1.13
+	- Fixed non-attachable Skinned Mesh Renderers having bone transformation issues upon copy
+
 0.1.12
 	- Attachable Skinned Mesh Renderers no longer have their bones edited
 

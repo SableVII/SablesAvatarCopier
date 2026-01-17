@@ -422,6 +422,11 @@ namespace SablesTools.AvatarCopier
                     {
                         if (propertyInfos[j].Name == pair.Key.GetPropertyName())
                         {
+                            if (compOp.bIsAttachable && compOp.ComponentType == typeof(SkinnedMeshRenderer) && propertyInfos[j].Name == "bones")
+                            {
+                                continue;
+                            }
+
                             propertyInfos[j].SetValue(compOp.RunTimeComponent, pair.Value);
                             bFoundAsProperty = true;
 
