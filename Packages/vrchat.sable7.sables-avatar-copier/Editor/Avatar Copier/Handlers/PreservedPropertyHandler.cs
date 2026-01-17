@@ -191,7 +191,7 @@ namespace SablesTools.AvatarCopier.Handlers
             }
 
             AddNewPreservedProperty(typeof(SkinnedMeshRenderer), "sharedMesh", true);
-            AddNewPreservedProperty(typeof(SkinnedMeshRenderer), "bones", true);
+            //AddNewPreservedProperty(typeof(SkinnedMeshRenderer), "bones", true);
             AddNewPreservedProperty(typeof(SkinnedMeshRenderer), "rootBone", true);
             AddNewPreservedProperty(typeof(SkinnedMeshRenderer), "sharedMaterial", true);
             AddNewPreservedProperty(typeof(SkinnedMeshRenderer), "sharedMaterials", true);

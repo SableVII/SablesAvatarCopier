@@ -686,7 +686,7 @@ namespace SablesTools.AvatarCopier
                     }
 
                     // Set up Skinned Mesh Renderer Bones
-                    if (preExistingCompOp.ComponentType == typeof(SkinnedMeshRenderer))
+                    if (preExistingCompOp.ComponentType == typeof(SkinnedMeshRenderer) && preExistingCompOp.bIsAttachable == false)  // Don't fix Attachable Skinned Mesh Renderers due to bugs with bones
                     {
                         SkinnedMeshRenderer SRenderer = preExistingCompOp.RunTimeComponent as SkinnedMeshRenderer;
 
