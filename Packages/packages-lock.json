@@ -30,6 +30,13 @@
       },
       "url": "https://packages.unity.com"
     },
+    "com.unity.editorcoroutines": {
+      "version": "1.0.0",
+      "depth": 1,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://packages.unity.com"
+    },
     "com.unity.ext.nunit": {
       "version": "1.0.6",
       "depth": 1,
@@ -194,7 +201,8 @@
         "com.unity.timeline": "1.7.6",
         "com.unity.xr.management": "4.3.3",
         "com.unity.xr.oculus": "4.0.0",
-        "com.unity.postprocessing": "3.2.2"
+        "com.unity.postprocessing": "3.2.2",
+        "com.unity.ugui": "1.0.0"
       }
     },
     "com.vrchat.core.bootstrap": {
@@ -215,6 +223,26 @@
     },
     "com.vrchat.demo-template": {
       "version": "file:com.vrchat.demo-template",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
+    "d4rkpl4y3r.d4rkavataroptimizer": {
+      "version": "file:d4rkpl4y3r.d4rkavataroptimizer",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
+    "red.sim.lightvolumes": {
+      "version": "file:red.sim.lightvolumes",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.unity.editorcoroutines": "1.0.0"
+      }
+    },
+    "vrchat.blackstartx.gesture-manager": {
+      "version": "file:vrchat.blackstartx.gesture-manager",
       "depth": 0,
       "source": "embedded",
       "dependencies": {}

@@ -186,6 +186,43 @@ namespace SablesTools.AvatarCopier
             {
                 destinationDescriptor.customEyeLookSettings.eyelidsSkinnedMesh = GetSingleComponentRef(compOp, "customEyeLookSettings.eyelidsSkinnedMesh") as SkinnedMeshRenderer;
             }
+
+            // Handle VRC Descriptor colliders colliders
+            ResetVRCDescriptorCollider(destinationDescriptor, ref destinationDescriptor.collider_head);
+            ResetVRCDescriptorCollider(destinationDescriptor, ref destinationDescriptor.collider_torso);
+            ResetVRCDescriptorCollider(destinationDescriptor, ref destinationDescriptor.collider_handL);
+            ResetVRCDescriptorCollider(destinationDescriptor, ref destinationDescriptor.collider_handR);
+            ResetVRCDescriptorCollider(destinationDescriptor, ref destinationDescriptor.collider_footL);
+            ResetVRCDescriptorCollider(destinationDescriptor, ref destinationDescriptor.collider_footR);
+            ResetVRCDescriptorCollider(destinationDescriptor, ref destinationDescriptor.collider_fingerIndexL);
+            ResetVRCDescriptorCollider(destinationDescriptor, ref destinationDescriptor.collider_fingerIndexR);
+            ResetVRCDescriptorCollider(destinationDescriptor, ref destinationDescriptor.collider_fingerMiddleL);
+            ResetVRCDescriptorCollider(destinationDescriptor, ref destinationDescriptor.collider_fingerMiddleR);
+            ResetVRCDescriptorCollider(destinationDescriptor, ref destinationDescriptor.collider_fingerRingL);
+            ResetVRCDescriptorCollider(destinationDescriptor, ref destinationDescriptor.collider_fingerRingR);
+            ResetVRCDescriptorCollider(destinationDescriptor, ref destinationDescriptor.collider_fingerLittleL);
+            ResetVRCDescriptorCollider(destinationDescriptor, ref destinationDescriptor.collider_fingerLittleR);
+        }
+
+        // Just a quick (unoptimized) way to ensure the descriptor collider's internal transform target is updated properly on copy
+        protected static void ResetVRCDescriptorCollider(VRC.SDK3.Avatars.Components.VRCAvatarDescriptor destinationDescriptor, ref VRC.SDK3.Avatars.Components.VRCAvatarDescriptor.ColliderConfig colliderConfig)
+        {
+            // Save previous collider info
+            float radius = colliderConfig.radius;
+            float height = colliderConfig.height;
+            Vector3 position = colliderConfig.position;
+            Quaternion rotation = colliderConfig.rotation;
+
+            // Reset bone to auto-update its interal transform properity
+            colliderConfig.state = VRC.SDK3.Avatars.Components.VRCAvatarDescriptor.ColliderConfig.State.Automatic;
+            destinationDescriptor.UpdateAutoColliders();
+            colliderConfig.state = VRC.SDK3.Avatars.Components.VRCAvatarDescriptor.ColliderConfig.State.Custom;
+
+            // Load the previous collider info
+            colliderConfig.radius = radius;
+            colliderConfig.height = height;
+            colliderConfig.position = position;
+            colliderConfig.rotation = rotation;
         }
 
         static void CopyVRCPhysBoneParameters(ComponentOperation compOp)

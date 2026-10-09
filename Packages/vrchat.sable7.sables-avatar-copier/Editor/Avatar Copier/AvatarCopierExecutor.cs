@@ -161,6 +161,40 @@ namespace SablesTools.AvatarCopier
                     UnityEditorInternal.ComponentUtility.PasteComponentValues(newComp);
                 }
             }
+
+            // Testing
+            /*for (int i = 0; i < comps.Length; i++)
+            {
+                Component comp = comps[i];
+                System.Type compType = comp.GetType();
+                System.Reflection.FieldInfo[] fields = comp.GetType().GetFields();
+                for (int j = 0; j < fields.Length; j++)
+                {
+                    if (fields[j].IsPublic == false || fields[j].IsStatic == true || fields[j].IsPrivate || fields[j].IsNotSerialized == true)
+                    {
+                        continue;
+                    }
+
+                    //Debug.Log("() " + fields[j].Name + " Type: " + fields[j].FieldType);
+
+                    if (typeof(Component).IsAssignableFrom(fields[j].FieldType) == false)
+                    {
+                        continue;
+                    }
+
+                    object value = fields[j].GetValue(comp);
+                    if (value == null)
+                    {
+                        Debug.Log("---" + compType.ToString() + " " + fields[j].Name + ": null");
+                        continue;
+                    }
+
+
+
+                    Debug.Log("---" + compType.ToString() + " " + fields[j].Name + ": " + fields[j].GetValue(comp).ToString());
+                }
+            }*/
+
         }
 
         protected void MakeVirtualTreeReal()
@@ -510,7 +544,7 @@ namespace SablesTools.AvatarCopier
         protected void VerySpecificPreCompOperations()
         {
             SkinnedMeshRendererBlendshapes = new Dictionary<ComponentOperation, Dictionary<string, float>>();
-            //RendererSavedMaterial = new Dictionary<ComponentOperation, Material[]>();
+            //RendererSavedMaterial = new Dictionary<ComponentOperation, Material[]>(); 
             EyeLookSettingDict = new Dictionary<OverridingComponentOperation, EyeLookSetting>();
 
             // Save Skinned Mesh Renderer Blendshapes
@@ -630,7 +664,7 @@ namespace SablesTools.AvatarCopier
                         }
 
 
-                        // Looking Up [1] Index
+                        // Looking Down [2] Index
                         int lookingDownIndex = descriptor.customEyeLookSettings.eyelidsBlendshapes[2];
                         if (lookingDownIndex >= smr.sharedMesh.blendShapeCount)
                         {

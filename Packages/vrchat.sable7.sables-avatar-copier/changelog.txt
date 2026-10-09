@@ -1,4 +1,7 @@
 Changelog:
+0.1.14
+	- Provided not-ideal but simple fix for VRCAvatarDescriptor colliders from not updating their internal Transform target
+
 0.1.13
 	- Fixed non-attachable Skinned Mesh Renderers having bone transformation issues upon copy
 
