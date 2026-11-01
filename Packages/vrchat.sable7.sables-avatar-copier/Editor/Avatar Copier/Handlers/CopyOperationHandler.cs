@@ -669,6 +669,11 @@ namespace SablesTools.AvatarCopier.Handlers
             for (int i = 0; i < destinationComponents.Count; i++)
             {
                 Component comp = destinationComponents[i];
+                if (comp == null) // Can happen in case of Missing Components
+                {
+                    continue;
+                }
+
                 System.Type compType = comp.GetType();
 
                 if (AvatarCopierUtils.AllowedCopyTypes.Contains(compType) == false)

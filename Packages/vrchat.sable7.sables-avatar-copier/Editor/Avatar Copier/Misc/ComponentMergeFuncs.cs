@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using SablesTools.AvatarCopier.Handlers;
 using SablesTools.AvatarCopier.Operations;
+
 #if (VRC_SDK_VRCSDK3)
 using VRC;
 #endif
@@ -185,6 +186,17 @@ namespace SablesTools.AvatarCopier
             if (!PreservedPropertyHandler.GetInstance().GetIsPropertyPreserved(compOp.ComponentType, "customEyeLookSettings.eyelidsSkinnedMesh"))
             {
                 destinationDescriptor.customEyeLookSettings.eyelidsSkinnedMesh = GetSingleComponentRef(compOp, "customEyeLookSettings.eyelidsSkinnedMesh") as SkinnedMeshRenderer;
+            }
+
+            // Face Tracking Meshes
+            if (!PreservedPropertyHandler.GetInstance().GetIsPropertyPreserved(compOp.ComponentType, "faceTrackingMeshes"))
+            {
+                destinationDescriptor.faceTrackingMeshes = new List<SkinnedMeshRenderer>();
+                for (int i = 0; i < compOp.RegisteredRefCollection.GetRegisteredDataCountOfName("faceTrackingMeshes"); i++)
+                {
+                    destinationDescriptor.faceTrackingMeshes.Add(GetSingleComponentRef(compOp, "faceTrackingMeshes", i) as SkinnedMeshRenderer);
+                    Debug.Log("Adding Face Tracking Mesh: " + GetSingleComponentRef(compOp, "faceTrackingMeshes", i));
+                }
             }
 
             // Handle VRC Descriptor colliders colliders

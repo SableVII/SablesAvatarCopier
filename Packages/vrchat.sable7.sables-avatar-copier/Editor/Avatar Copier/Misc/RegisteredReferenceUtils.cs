@@ -182,6 +182,19 @@ namespace SablesTools.AvatarCopier
 
                 compOp.RegisteredRefCollection.AddRegisteredData(newRefData);
             }
+
+            // Face Tracking Meshes
+            if (sourceVRCAvatarDescriptor.faceTrackingMeshes.Count > 0)
+            {
+                RegisteredReference newRefData = new RegisteredReference("faceTrackingMeshes", typeof(SkinnedMeshRenderer), compOp);
+
+                foreach (SkinnedMeshRenderer mRenderer in sourceVRCAvatarDescriptor.faceTrackingMeshes)
+                {
+                    newRefData.AddRef(mRenderer != null ? mRenderer.gameObject : null);
+                }
+
+                compOp.RegisteredRefCollection.AddRegisteredData(newRefData);
+            }
         }
 
         /// VRC Phys Bone

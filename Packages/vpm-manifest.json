@@ -1,48 +1,53 @@
 {
   "dependencies": {
-    "red.sim.lightvolumes": {
-      "version": "2.1.3"
-    },
-    "vrchat.blackstartx.gesture-manager": {
-      "version": "3.9.7"
-    },
-    "d4rkpl4y3r.d4rkavataroptimizer": {
-      "version": "3.12.5"
+    "com.vrchat.base": {
+      "version": "3.10.6"
     },
     "com.vrchat.avatars": {
-      "version": "3.10.5"
+      "version": "3.10.6"
+    },
+    "vrchat.blackstartx.gesture-manager": {
+      "version": "3.9.9"
     },
     "com.vrcfury.vrcfury": {
-      "version": "1.1433.0"
+      "version": "1.1436.1-beta.13"
+    },
+    "d4rkpl4y3r.d4rkavataroptimizer": {
+      "version": "4.7.0"
+    },
+    "red.sim.lightvolumes": {
+      "version": "3.0.1"
     }
   },
   "locked": {
-    "red.sim.lightvolumes": {
-      "version": "2.1.3",
-      "dependencies": {}
-    },
-    "vrchat.blackstartx.gesture-manager": {
-      "version": "3.9.7",
-      "dependencies": {
-        "com.vrchat.avatars": ">=3.5.2 < 3.11.X"
-      }
-    },
-    "d4rkpl4y3r.d4rkavataroptimizer": {
-      "version": "3.12.5",
+    "com.vrchat.base": {
+      "version": "3.10.6",
       "dependencies": {}
     },
     "com.vrchat.avatars": {
-      "version": "3.10.5",
+      "version": "3.10.6",
       "dependencies": {
-        "com.vrchat.base": "3.10.5"
+        "com.vrchat.base": "3.10.6"
       }
     },
-    "com.vrchat.base": {
-      "version": "3.10.5",
-      "dependencies": {}
+    "vrchat.blackstartx.gesture-manager": {
+      "version": "3.9.9",
+      "dependencies": {
+        "com.vrchat.avatars": ">=3.10.4 < 3.11.X"
+      }
     },
     "com.vrcfury.vrcfury": {
-      "version": "1.1433.0",
+      "version": "1.1436.1-beta.13",
+      "dependencies": {}
+    },
+    "d4rkpl4y3r.d4rkavataroptimizer": {
+      "version": "4.7.0",
+      "dependencies": {
+        "com.vrchat.avatars": ">=3.10.6 <3.11.0-a"
+      }
+    },
+    "red.sim.lightvolumes": {
+      "version": "3.0.1",
       "dependencies": {}
     }
   }
