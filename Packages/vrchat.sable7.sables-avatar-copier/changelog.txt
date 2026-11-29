@@ -1,4 +1,7 @@
 Changelog:
+0.1.16
+	- Fixed null reference issue in VRC Headchop component merge function.
+
 0.1.15
 	- Face Tracking Meshes are now set as a registered reference and will copy to destination avatar.
 	- Fixed bug where a missing component (from an package no-longer found) will no longer cause the UI to crash.

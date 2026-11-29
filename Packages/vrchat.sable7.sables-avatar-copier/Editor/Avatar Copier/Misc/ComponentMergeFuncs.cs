@@ -309,7 +309,10 @@ namespace SablesTools.AvatarCopier
             {
                 for (int i = 0; i < compOp.RegisteredRefCollection.GetRegisteredDataCountOfName("targetTransforms"); i++)
                 {
-                    destinationHeadChop.targetBones[i].transform = GetSingleComponentRef(compOp, "targetTransforms", i) as Transform;
+                    if (destinationHeadChop.targetBones[i] != null)
+                    {
+                        destinationHeadChop.targetBones[i].transform = GetSingleComponentRef(compOp, "targetTransforms", i) as Transform;
+                    }
                 }
             }
         }
